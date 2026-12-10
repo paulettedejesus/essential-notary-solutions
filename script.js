@@ -28,6 +28,12 @@ Answer in 1 to 3 short sentences.
             -Electronic Oaths and Affirmations
             -Electronic Notary Fees + Mileage Reimbursement $0.725/mile
             -Electronic Travel Reimbursement must be agreed upon in writing via email before traveling.
+    -Price:
+            -Traditional Notary Services 10.00 for acknowledgements, oaths or affirmations with a jurat and verifications or proofs.
+            -ENotary Services 15.00 per notarized signature for IPEN acts. 
+            -15.00 for Oath or Affirmation W/O document that includes a signature.
+            -Ren acts are 25.00.
+            -No Charge for Oath to a Credible witness or Notarizing an absentee ballot.
     -Voter Registration:
             -Absentee Ballot
             -No Charge
@@ -53,6 +59,11 @@ const submitBtn = document.getElementById("submit-btn");
 const  messages = document.getElementById("messages");
 const statusText = document.getElementById("status");
 
+
+// Challenge F Remember the chat
+// creates an empty array to store chat messages
+let chatHistory = [];
+
 function addMessage(who, text) {
     const bubble = document.createElement("p");
     bubble.textContent = text;
@@ -60,14 +71,31 @@ function addMessage(who, text) {
     // if/else statement 
 
     if (who === "you") {
-        bubble.className = "ml-auto w-fit max-w-[80%] bg-rose-600 text-white rounded-lg px-3 py-2 text-sm";
+        bubble.className = "ml-auto w-fit max-w-[80%] bg-rose-600 text-white rounded-lg px-3 py-2 text-sm mb-4";
     } else {
-        bubble.className = "mr-auto w-fit max-w-[80%] bg-orange-200 text-black rounded-lg px-3 py-2 text-sm";
+        bubble.className = "mr-auto w-fit max-w-[80%] bg-orange-200 text-black rounded-lg px-3 py-2 text-sm mb-4";
     }
 
     messages.appendChild(bubble);
+
+    const message = {
+        who: who,
+        text: text
+    };
+
+    chatHistory.push(message);
+
+    localStorage.setItem("chatHistory", JSON.stringify(chatHistory));
 }
 
+    const savedChat = localStorage.getItem("chatHistory");
+
+    if (savedChat) {
+        const oldMessages = JSON.parse(savedChat);
+        oldMessages.forEach(function(message){
+            addMessage(message.who, message.text);
+        });
+    }
 //  async function 
 
 async function askUs() {
@@ -149,7 +177,7 @@ const products = [
     {
         icon: "🗳️",
         name: "Voter Registration",
-        services: "Absentee Ballot Notarization",
+        services: "Absentee Ballot Notarization, Oath to a Credible witness ",
         price: "No Charge",
     }
 ];
