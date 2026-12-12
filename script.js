@@ -141,7 +141,8 @@ async function askUs() {
 
 submitBtn.addEventListener("click", askUs);
 
-// Products 
+// Challenge A
+// products
 
 const products = [
     {
@@ -183,7 +184,7 @@ const products = [
 ];
 
 
-// Html Elements with Get
+
 const serviceCards = document.getElementById("serviceCards");
 
 function showProducts(list) {
